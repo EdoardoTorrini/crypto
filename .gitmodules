@@ -1,0 +1,9 @@
+[submodule "02_pqc_crypto"]
+	path = 02_pqc_crypto
+	url = git@github.com:EdoardoTorrini/post_quantum_cryptography.git
+[submodule "01_applied_crypto"]
+	path = 01_applied_crypto
+	url = git@github.com:EdoardoTorrini/applied_advanced_crypto.git
+[submodule "00_modern_crypto"]
+	path = 00_modern_crypto
+	url = git@github.com:EdoardoTorrini/modern_cryptography.git
