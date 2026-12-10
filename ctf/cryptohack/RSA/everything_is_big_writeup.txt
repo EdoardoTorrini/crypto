@@ -1,0 +1,11 @@
+# https://en.wikipedia.org/wiki/Wiener%27s_attack
+
+from wiener_attack import *
+
+d, p, q = hack_rsa(e, N)
+phi = (p - 1) * (q - 1)
+d_ = pow(e, -1, phi)
+
+assert d_ == d
+
+print(f"[ FLAG ]: {long_to_bytes(pow(ct, d, N))}")

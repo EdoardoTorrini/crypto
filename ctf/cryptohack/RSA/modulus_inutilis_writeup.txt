@@ -1,0 +1,4 @@
+from gmpy2 import iroot
+
+pt = int(iroot(ct, e)[0])
+print(f"[ FLAG ]: {long_to_bytes(pt)}")

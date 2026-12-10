@@ -1,0 +1,12 @@
+# https://cryptohack.gitbook.io/cryptobook/untitled/low-private-component-attacks/boneh-durfee-attack
+# Boneh - Durfee Attack -> molto più forte di wiener
+
+# -> utilizzando questo attacco dalla repo: crypto-attacks non funziona
+# utilizzando wiener invece si 
+
+from wiener import *
+from Crypto.Util.number import *
+
+p, q, d = attack(N, e)
+
+print(long_to_bytes(pow(ct, d, N)))

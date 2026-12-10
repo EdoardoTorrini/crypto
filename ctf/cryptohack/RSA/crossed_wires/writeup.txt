@@ -1,0 +1,3 @@
+# https://www.di-mgt.com.au/rsa_factorize_n.html
+
+-> attacco su N con E e D noti

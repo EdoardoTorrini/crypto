@@ -1,0 +1,13 @@
+# https://doc.sagemath.org/html/en/reference/interfaces/sage/interfaces/ecm.html
+# The Elliptic Curve Factorization Method
+
+sage: ecm.factor(n)
+
+factor_list = ecm.factor(n)
+phi = 1
+for elem in factor_list:
+	phi *= (elem - 1)
+
+
+d = pow(e, -1, phi)
+print(f"[ FLAG ]: {long_to_bytes(pow(ct, d, n))}")
