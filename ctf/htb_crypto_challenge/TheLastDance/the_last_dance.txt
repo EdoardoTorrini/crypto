@@ -1,0 +1,18 @@
+# ChaCha20 è un algoritmo di criptazione simmetrica a flusso, generando una stream key inizialmente e poi mettendola in xor con il testo
+# è quindi intuibile che se viene utilizzata la stessa chiave per per cifrare due testi in chiaro avviene la relazione:
+
+plain_1 ^ key = cipher_1
+plain_2 ^ key = cipher_2
+
+# lo xor è invertibile e quindi possiamo dire che:
+
+key = cipher_1 ^ plain_1
+key = cipher_2 ^ plain_2
+
+# ponendo l'ugualianza: cipher_1 ^ plain_1 = cipher_2 ^ plain_2 -> possiamo ottenere -> cipher_1 ^ cipher_2 = plain_1 ^ plain_2
+# in questo modo possiamo ottenere lo xor tra i due plain text
+# in questo caso abbiamo anche il plain_1 (ovvero il messaggio della seconda riga), possiamo ottenere la FLAG tramite:
+
+plain_2 = plain_1 ^ cipher_1 ^ cipher_2
+
+# dove plain_2 è la FLAG

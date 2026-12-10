@@ -1,0 +1,19 @@
+# https://en.wikipedia.org/wiki/Length_extension_attack
+-> è possibile fare un legth extension 
+
+Questo tipo di attacco si basa sul fatto che l'architettura alla base dell'algoritmo di hash è un architettura Merkle–Damgård (MD5, SHA-1, SHA-2, SHA-5) siccome questo tipo di attacco funziona come cifrario a blocchi che ha in input una chiave e un payload e l'output verrà utilizzato come chiave del blocco successivo, nel caso in cui la costruzione dell'HASH venga creato con HASH(key || payload) paddando il risultato ovvero il DIGEST in uscita e successivamente utilizzandolo come key di un altro blocco possiamo iniettare quello che vogliamo
+
+# https://github.com/mumubebe/lext
+# https://github.com/iagox86/hash_extender
+
+# Debug dell'attacca: https://onecompiler.com/python2/3zu8h86bg
+
+$ python3 -m lext --data "username=guest&isLoggedIn=False" --inject "&isLoggedIn=True" --signature "6a3cfae30f3457e3072ac57ef9c86284690ad0154335325177dec425c6147daf3e6d21a8ddd1900b877c929fe99ef43989f01d48686cc161bcfd46a1940f3d3b" --secret_length 16 --method "sha512"
+
+b'username=guest&isLoggedIn=False\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01x&isLoggedIn=True'
+
+fd62d55a416cffd0699d2d038acbdba371342197f70e45b5099e3871e9080c35c6f72f52c6853e903afd95d01a1cb63615d3e1a260634a5bdfec98d898765cf0
+
+# in EXPLOIT modifico con la prima linea
+# in DIGEST modifico con la seconda linea
+# eseguo l'EXPLOIT e utilizzo l'output come COOKIES nel sito e utilizzando il PATH="/program" riuscirò a visualizzare il programma con la FLAG

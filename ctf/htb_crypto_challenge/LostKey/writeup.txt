@@ -1,0 +1,25 @@
+# bisogna ricavare i parametri della curva
+# trovare la forma della curva [ Weierstrass ]
+
+# https://en.wikipedia.org/wiki/Elliptic_curve#The_structure_of_rational_points
+# The Birch and Swinnerton-Dyer conjecture
+
+# y^2 + (a_1 * x * y) + (a_3 * y) = x^3 + (a_2 * x^2) + (a_4 * x) + a_6
+
+a_1, a_2, a_3, a_4, a_6 = 4, 5, 6, 7, 8
+# img.png
+
+# https://crypto.stanford.edu/pbc/notes/elliptic/explicit.html
+# https://doc.sagemath.org/html/en/reference/groups/sage/groups/generic.html#sage.groups.generic.discrete_log
+
+# la vulnerabilità è l'upperbound -> 38685626227668133590597631
+
+# con pohlig hellman possiamo trovare "idealmente" il logaritmo discreto, ma non ci riusciamo perché gli ultimi due valori della fattorizzazione sono molto grandi
+# è quindi possibile dimostrare che escludendo gli ultimi due la definizione del crt è comunque verificata non più su Z_p ma su Z_p', ma quindi il k (ovvero il numero per il quale moltiplicando G otteniamo Gn) avrà la stessa rappresentazione in Z_p come in Z_p', l'unica cosa che ci manda è il quoziente che ci permette di arrivare a tale risultato
+
+---> 
+
+# possiamo calcolare la dimensione del brute force = upperbound / p'
+# applicando la definizione di resto: è quel numero tale che la somma tra il resto e il prodotto tra divisore e quoziente coincidono con il dividendo
+
+# k' + i * n' = k => i = [1, d(brute_force)]

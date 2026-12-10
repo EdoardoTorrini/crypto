@@ -1,0 +1,4 @@
+# possibilità
+ - esponente basso, il modulo potrebbe non entrare in gioco: pow(cipher, pow(e, -1, N), N), facendo la radice e-esima si potrebbe 
+   trovare il risultato corretto
+ - Hastad's broadcast attack 
